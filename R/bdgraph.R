@@ -25,7 +25,7 @@ bdgraph = function( data, rho, n = NULL, method = "ggm", algorithm = "bdmcmc", i
     if( iter < burnin ) stop( " Number of iteration must be more than number of burn-in" )
     burnin <- floor( burnin )
     if( print > iter ) print = iter
-    #TODO add check on rho
+    #TODO add check on  rho
 
 
     #Converting the representation of the current partition from rho to z
