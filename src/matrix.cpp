@@ -501,7 +501,8 @@ void select_multi_edges( double rates[], int index_selected_edges[], int *size_i
 // log_ratio_g_prior contains log(g_prior[ij]/(1-g_prior[ij])) if called in the Bernoulli case, or it contains the Beta hyparameters (a,b) if called in the BetaBernouolli case.
 // Prior is 1 for BetaBernoulli case, 2 for Bernoulli case
 void rates_bdmcmc_parallel( double rates[], double log_ratio_g_prior[], int *Prior, int G[], int *ptr_E, int index_row[], int index_col[], int *sub_qp, double Ds[], double Dsijj[],
-				            double sigma[], double K[], int *b, int *p, int Theta[], int z[], int *n_groups, int groups_cardinality[] )
+				            double sigma[], double K[], int *b, int *p, 
+				            int Theta[], int z[], int *n_groups, int groups_cardinality[], double beta_params[] )
 {
 	int b1 = *b, one = 1, two = 2, dim = *p, p1 = dim - 1, p2 = dim - 2, dim1 = dim + 1, p2x2 = ( dim - 2 ) * 2, dim_groups = *n_groups;
 	double alpha = 1.0, beta = 0.0, alpha1 = -1.0, beta1 = 1.0;
@@ -605,11 +606,11 @@ void rates_bdmcmc_parallel( double rates[], double log_ratio_g_prior[], int *Pri
 
 				if(G[ij] == 1){ //death move
 					//Empty graphs can not enter in this case
-                    log_rate += log(Tuv - Suv + log_ratio_g_prior[1]) - log(Suv + log_ratio_g_prior[0]);
+                    log_rate += log(Tuv - Suv + log_ratio_g_prior[1]) - log(Suv - 1.0 + log_ratio_g_prior[0]);
                 }
 				else{ //birth move
 					//Complete graphs can not enter in this case
-                    log_rate += log(Suv + log_ratio_g_prior[0]) - log(Tuv - Suv + log_ratio_g_prior[1]);
+                    log_rate += log(Suv + log_ratio_g_prior[0]) - log(Tuv - Suv - 1.0 + log_ratio_g_prior[1]);
                 }
 			}
 			else{

@@ -23,7 +23,8 @@ extern "C" {
 void ggm_bdmcmc_map( int *iter, int *burnin, int G[], double g_prior[], int *FGM_ptr_gprior_length, double Ts[], double K[], 
                     int *p, double *threshold, int all_graphs[], double all_weights[], double K_hat[], 
                     char *sample_graphs[], double graph_weights[], int *size_sample_g,
-                    int *b, int *b_star, double Ds[], int *print, int Theta[], int z[], int *n_groups, int groups_cardinality[])
+                    int *b, int *b_star, double Ds[], int *print, 
+                    int Theta[], int z[], int *n_groups, int groups_cardinality[], double beta_params[])
 {
 	int print_c = *print, iteration = *iter, burn_in = *burnin, count_all_g = 0;
 	int index_selected_edge, selected_edge_i, selected_edge_j, selected_edge_ij, size_sample_graph = *size_sample_g; // selected_edge_u, selected_edge_v;
@@ -135,10 +136,10 @@ void ggm_bdmcmc_map( int *iter, int *burnin, int G[], double g_prior[], int *FGM
 		
 // - - - STEP 1: calculating birth and death rates - - - - - - - - - - - - - - - - - - - - - - - - |		
 		if(PriorType==2){
-            rates_bdmcmc_parallel( &rates[0], &log_ratio_g_prior[0], &PriorType, G, &FGM_E, &index_row[0], &index_col[0], &sub_qp, Ds, &Dsijj[0], &sigma[0], &K[0], b, &dim, &Theta[0], &z[0], n_groups, &groups_cardinality[0] ); //BRUHH
+            rates_bdmcmc_parallel( &rates[0], &log_ratio_g_prior[0], &PriorType, G, &FGM_E, &index_row[0], &index_col[0], &sub_qp, Ds, &Dsijj[0], &sigma[0], &K[0], b, &dim, &Theta[0], &z[0], n_groups, &groups_cardinality[0], &beta_params[0] ); //BRUHH
         }
 		else{
-            rates_bdmcmc_parallel( &rates[0], &log_ratio_g_prior[0], &PriorType, G, &FGM_E, &index_row[0], &index_col[0], &sub_qp, Ds, &Dsijj[0], &sigma[0], &K[0], b, &dim, &Theta[0], &z[0], n_groups, &groups_cardinality[0] ); //BRUHH
+            rates_bdmcmc_parallel( &rates[0], &log_ratio_g_prior[0], &PriorType, G, &FGM_E, &index_row[0], &index_col[0], &sub_qp, Ds, &Dsijj[0], &sigma[0], &K[0], b, &dim, &Theta[0], &z[0], n_groups, &groups_cardinality[0], &beta_params[0] ); //BRUHH
 		}
 		
 		

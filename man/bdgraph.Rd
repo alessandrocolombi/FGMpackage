@@ -6,6 +6,7 @@
 \usage{
 bdgraph(
   data,
+  rho,
   n = NULL,
   method = "ggm",
   algorithm = "bdmcmc",
