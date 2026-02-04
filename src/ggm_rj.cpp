@@ -110,7 +110,7 @@ void log_alpha_rjmcmc( double *log_alpha_ij, double log_ratio_g_prior[], int *se
 	if( G[ ij ] == 0 ){ 
 		// birth move
 		*log_alpha_ij = *log_alpha_ij + log(Suv + beta_params[0]) - log(Tuv - Suv - 1.0 + beta_params[1]);
-		*log_alpha_ij = - *log_alpha_ij;
+		//*log_alpha_ij = - *log_alpha_ij;
 	} 
 	else{
 		// death move
